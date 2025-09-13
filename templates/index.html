@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro Torneo Powerlifting</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename= 'styles.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Registro al Torneo</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <form id="registroForm" method="POST" action="{{ url_for('registrar') }}">
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="email">Correo:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="telefono">Teléfono:</label>
+      <input type="tel" id="telefono" name="telefono" required>
+
+      <label for="categoria">Categoría:</label>
+      <select id="categoria" name="categoria" required>
+        <option value="">Seleccione una categoría</option>
+        <option value="Novatos">Novatos</option>
+        <option value="Intermedios">Intermedios</option>
+        <option value="Avanzados">Avanzados</option>
+      </select>
+
+      <button type="submit">Registrarme</button>
+    </form>
+
+<div class="admin-link">
+    <a href="{{ url_for('login') }}">🔐 Acceso Administrador</a>
+</div>
+
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
